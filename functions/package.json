@@ -8,6 +8,7 @@
   },
   "scripts": {
     "test": "node --test",
+    "poll": "node poll.js",
     "filter": "../setup.sh --print-filter",
     "setup": "../setup.sh",
     "secret": "firebase functions:secrets:set GITHUB_AUTOFIX_TOKEN --project dillyplatforms",

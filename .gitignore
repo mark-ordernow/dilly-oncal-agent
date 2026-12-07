@@ -1,3 +1,5 @@
 .env.*
 .secret.local
 node_modules
+worktrees/
+worker.log
