@@ -1,0 +1,10 @@
+{
+  "functions": [
+    {
+      "source": "functions",
+      "codebase": "oncall",
+      "runtime": "nodejs22",
+      "ignore": ["node_modules", "*.test.js", "firebase-debug.log", "firebase-debug.*.log"]
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "name": "dilly-oncall-functions",
+  "private": true,
+  "type": "module",
+  "main": "index.js",
+  "engines": {
+    "node": "22"
+  },
+  "scripts": {
+    "test": "node --test",
+    "filter": "../setup.sh --print-filter",
+    "setup": "../setup.sh",
+    "secret": "firebase functions:secrets:set GITHUB_AUTOFIX_TOKEN --project dillyplatforms",
+    "deploy": "cd .. && firebase deploy --only functions:oncall --project dillyplatforms",
+    "logs": "firebase functions:log --only reportFunctionErrors --project dillyplatforms"
+  },
+  "dependencies": {
+    "firebase-admin": "^12.7.0",
+    "firebase-functions": "^7.2.5"
+  }
+}
