@@ -178,7 +178,7 @@ Fingerprint 는 이슈 제목 끝에 붙습니다. 예: `ServiceUnavailableError
    ```bash
    npm run secret
    ```
-3. 토픽과 싱크를 만듭니다. 함수가 토픽을 필요로 하므로 배포 전에 실행합니다.
+3. 토픽과 싱크를 만들고, 함수의 서비스 계정이 토큰을 읽을 수 있게 합니다. 함수가 토픽을 필요로 하므로 배포 전에 실행합니다. 이 명령은 프로젝트 Owner(또는 Logs Configuration Writer, Pub/Sub Admin, Secret Manager Admin 역할을 가진 계정)가 실행해야 합니다. Editor 역할로는 싱크를 만들거나 IAM 을 변경할 수 없습니다.
    ```bash
    npm run setup
    ```

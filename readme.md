@@ -178,7 +178,7 @@ Every `npm` command in this document runs in the `functions/` directory.
    ```bash
    npm run secret
    ```
-3. Create the topic and the sink. Run this before deploying, because the function needs the topic to exist:
+3. Create the topic and the sink, and let the function's service account read the token. Run this before deploying, because the function needs the topic to exist. It must be run by a project Owner (or an account with Logs Configuration Writer, Pub/Sub Admin and Secret Manager Admin): the Editor role cannot create sinks or change IAM.
    ```bash
    npm run setup
    ```

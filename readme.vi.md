@@ -178,7 +178,7 @@ Mọi lệnh `npm` trong tài liệu này chạy trong thư mục `functions/`.
    ```bash
    npm run secret
    ```
-3. Tạo topic và sink. Chạy trước khi deploy vì function cần topic có sẵn:
+3. Tạo topic và sink, đồng thời cho service account của function quyền đọc token. Chạy trước khi deploy vì function cần topic có sẵn. Lệnh này phải do Owner của project chạy (hoặc tài khoản có Logs Configuration Writer, Pub/Sub Admin và Secret Manager Admin): role Editor không tạo được sink và không đổi được IAM.
    ```bash
    npm run setup
    ```

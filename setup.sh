@@ -1,6 +1,8 @@
 #!/usr/bin/env bash
 # Creates (or updates) the Pub/Sub topic + log sink that route Firebase Functions error logs to reportFunctionErrors.
 # Safe to rerun: later runs only update the filter. Run it BEFORE `firebase deploy` (the function needs the topic).
+# Needs a project Owner (or Logs Configuration Writer + Pub/Sub Admin + Secret Manager Admin): the Editor role
+# cannot create sinks or change IAM. It also needs the GITHUB_AUTOFIX_TOKEN secret to exist (`npm run secret`).
 #   ./setup.sh                 # watch the staging* functions (database dilly-staging)
 #   ./setup.sh '^production'   # switch to production* (database dilly-production)
 #   ./setup.sh '^(staging|production)'   # both
@@ -48,5 +50,11 @@ fi
 WRITER=$(gcloud logging sinks describe "$SINK" --project "$PROJECT" --format='value(writerIdentity)')
 gcloud pubsub topics add-iam-policy-binding "$TOPIC" --project "$PROJECT" \
   --member="$WRITER" --role=roles/pubsub.publisher >/dev/null
+
+# The function's runtime service account must read the token. `firebase deploy` grants this itself only when the
+# deployer may change secret IAM (an Editor may not), so it is done here, next to the other owner-only steps.
+RUNTIME_SA="$(gcloud projects describe "$PROJECT" --format='value(projectNumber)')-compute@developer.gserviceaccount.com"
+gcloud secrets add-iam-policy-binding GITHUB_AUTOFIX_TOKEN --project "$PROJECT" \
+  --member="serviceAccount:$RUNTIME_SA" --role=roles/secretmanager.secretAccessor >/dev/null
 
 echo "OK: sink $SINK → topic $TOPIC, watching services matching ${SERVICE_REGEX}"
